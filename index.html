@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神经光谱社</title>
+<script src="https://image.uc.cn/s/uae/g/3n/mos-production/fontawesome-free-7.1.0-web/js/all.min.js"></script>
+<script src="https://image.uc.cn/s/uae/g/3n/mos-production/0915/3.4.17.js"></script>
+<style>
+/* MD3 主题变量与自定义样式 */
+:root {
+--md-ref-palette-primary: #6750A4;
+--md-ref-palette-primary-container: #EADDFF;
+--md-ref-palette-secondary: #625B71;
+--md-ref-palette-secondary-container: #E8DEF8;
+--md-ref-palette-surface: #FEF7FF;
+--md-ref-palette-surface-variant: #E7E0EC;
+--md-ref-palette-outline: #79747E;
+--md-ref-palette-outline-variant: #CAC4D0;
+--md-ref-palette-error: #B3261E;
+}
+* {
+transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+body {
+font-family: 'Roboto', 'Noto Sans SC', sans-serif;
+background-color: var(--md-ref-palette-surface);
+color: #1C1B1F;
+margin: 0;
+padding: 0;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+/* 导航栏 */
+.custom-navbar {
+background-color: var(--md-ref-palette-surface);
+border-bottom: 1px solid var(--md-ref-palette-outline-variant);
+padding: 0.75rem 1.5rem;
+position: sticky;
+top: 0;
+z-index: 50;
+box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.custom-nav-content {
+max-width: 1200px;
+margin: 0 auto;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.custom-logo {
+display: flex;
+align-items: center;
+gap: 0.75rem;
+font-size: 1.5rem;
+font-weight: 600;
+color: var(--md-ref-palette-primary);
+text-decoration: none;
+}
+.custom-logo-icon {
+font-size: 1.75rem;
+}
+.custom-nav-links {
+display: flex;
+gap: 2rem;
+list-style: none;
+margin: 0;
+padding: 0;
+}
+.custom-nav-link {
+color: var(--md-ref-palette-secondary);
+text-decoration: none;
+font-weight: 500;
+padding: 0.5rem 0;
+position: relative;
+}
+.custom-nav-link.active {
+color: var(--md-ref-palette-primary);
+}
+.custom-nav-link.active::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+height: 2px;
+background-color: var(--md-ref-palette-primary);
+border-radius: 2px 2px 0 0;
+}
+/* 页面容器 */
+.custom-page {
+display: none;
+flex-grow: 1;
+padding-bottom: 5rem;
+}
+.custom-page.active {
+display: block;
+}
+.custom-container {
+max-width: 1000px;
+margin: 0 auto;
+padding: 2rem 1.5rem;
+}
+/* 英雄标语 */
+.custom-hero-banner {
+background: linear-gradient(135deg, var(--md-ref-palette-primary-container) 0%, #F3EDF7 100%);
+border-radius: 16px;
+padding: 3rem 2rem;
+text-align: center;
+margin-bottom: 3rem;
+}
+.custom-hero-text {
+font-size: 2rem;
+font-weight: 700;
+color: var(--md-ref-palette-primary);
+letter-spacing: 0.5px;
+}
+/* 量表跳转入口 - 核心功能 */
+.custom-quick-access {
+margin-bottom: 4rem;
+}
+.custom-quick-access-title {
+font-size: 1.75rem;
+font-weight: 600;
+color: #1C1B1F;
+margin-bottom: 1rem;
+}
+.custom-quick-access-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 1.5rem;
+margin-top: 1.5rem;
+}
+.custom-quick-access-item {
+background-color: white;
+border-radius: 16px;
+padding: 1.5rem;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+text-decoration: none;
+color: #1C1B1F;
+border: 1px solid var(--md-ref-palette-outline-variant);
+box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.custom-quick-access-item:hover {
+transform: translateY(-4px);
+box-shadow: 0 6px 12px rgba(103, 80, 164, 0.1);
+border-color: var(--md-ref-palette-primary);
+}
+.custom-quick-access-icon {
+font-size: 2.5rem;
+color: var(--md-ref-palette-primary);
+margin-bottom: 1rem;
+}
+.custom-quick-access-label {
+font-weight: 500;
+font-size: 1.125rem;
+}
+/* 卡片样式 */
+.custom-card {
+background-color: white;
+border-radius: 16px;
+padding: 2rem;
+border: 1px solid var(--md-ref-palette-outline-variant);
+box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+margin-bottom: 2rem;
+}
+.custom-card-title {
+font-size: 1.5rem;
+font-weight: 600;
+color: #1C1B1F;
+margin-bottom: 1rem;
+}
+.custom-card-subtitle {
+font-size: 1.25rem;
+font-weight: 600;
+color: var(--md-ref-palette-secondary);
+margin-bottom: 1.5rem;
+padding-bottom: 0.75rem;
+border-bottom: 1px solid var(--md-ref-palette-outline-variant);
+}
+.custom-card-text {
+color: #4A4458;
+line-height: 1.6;
+margin-bottom: 1rem;
+}
+/* 资源网格 */
+.custom-resource-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+gap: 1.5rem;
+margin-top: 1.5rem;
+}
+.custom-resource-category {
+background-color: var(--md-ref-palette-surface-variant);
+border-radius: 12px;
+padding: 1.5rem;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+}
+.custom-resource-category:hover {
+background-color: var(--md-ref-palette-secondary-container);
+}
+/* FAQ样式 */
+.custom-faq-item {
+margin-bottom: 1.5rem;
+padding-bottom: 1.5rem;
+border-bottom: 1px solid var(--md-ref-palette-outline-variant);
+}
+.custom-faq-item:last-child {
+margin-bottom: 0;
+padding-bottom: 0;
+border-bottom: none;
+}
+.custom-faq-question {
+font-weight: 600;
+color: #1C1B1F;
+margin-bottom: 0.75rem;
+font-size: 1.125rem;
+}
+.custom-faq-answer {
+color: #4A4458;
+line-height: 1.6;
+}
+/* 支持渠道 */
+.custom-support-channel {
+display: flex;
+align-items: flex-start;
+gap: 1rem;
+margin-bottom: 1.5rem;
+padding: 1rem;
+background-color: var(--md-ref-palette-surface-variant);
+border-radius: 12px;
+}
+.custom-support-channel:last-child {
+margin-bottom: 0;
+}
+.custom-support-icon {
+font-size: 1.5rem;
+color: var(--md-ref-palette-primary);
+flex-shrink: 0;
+}
+/* 免责声明 */
+.custom-disclaimer {
+background-color: #FFF8E1;
+border-left: 4px solid #FFB300;
+padding: 1.25rem;
+border-radius: 8px;
+margin: 2rem 0;
+font-size: 0.875rem;
+color: #5D4037;
+}
+/* 页脚 */
+.custom-footer {
+background-color: var(--md-ref-palette-surface-variant);
+padding: 2rem 1.5rem;
+text-align: center;
+margin-top: auto;
+border-top: 1px solid var(--md-ref-palette-outline-variant);
+}
+.custom-footer-text {
+color: var(--md-ref-palette-secondary);
+font-size: 0.875rem;
+max-width: 800px;
+margin: 0 auto;
+line-height: 1.6;
+}
+/* 移动端导航 */
+.custom-mobile-nav {
+display: none;
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+background-color: var(--md-ref-palette-surface);
+border-top: 1px solid var(--md-ref-palette-outline-variant);
+padding: 0.75rem 1rem;
+z-index: 50;
+box-shadow: 0 -1px 3px rgba(0,0,0,0.05);
+}
+.custom-mobile-nav-content {
+display: flex;
+justify-content: space-around;
+}
+.custom-mobile-nav-item {
+display: flex;
+flex-direction: column;
+align-items: center;
+text-decoration: none;
+color: var(--md-ref-palette-secondary);
+font-size: 0.75rem;
+padding: 0.5rem;
+border-radius: 8px;
+}
+.custom-mobile-nav-item.active {
+color: var(--md-ref-palette-primary);
+background-color: var(--md-ref-palette-primary-container);
+}
+.custom-mobile-nav-item i {
+font-size: 1.25rem;
+margin-bottom: 0.25rem;
+}
+/* 响应式调整 */
+@media (max-width: 768px) {
+.custom-nav-links {
+display: none;
+}
+.custom-mobile-nav {
+display: block;
+}
+.custom-container {
+padding: 1.5rem 1rem;
+}
+.custom-hero-banner {
+padding: 2rem 1rem;
+}
+.custom-hero-text {
+font-size: 1.5rem;
+}
+.custom-quick-access-grid {
+grid-template-columns: 1fr;
+}
+.custom-resource-grid {
+grid-template-columns: 1fr;
+}
+.custom-card {
+padding: 1.5rem;
+}
+.custom-page {
+padding-bottom: 6rem;
+}
+}
+/* 动画效果 */
+@keyframes slideUp {
+from {
+opacity: 0;
+transform: translateY(20px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+.custom-slide-up {
+animation: slideUp 0.5s ease-out;
+}
+</style>
+<script>
+!(function(j,a,g){j.__itrace_conf = {bid: 'kt40h0wl-koyh4af8',rel: '', uid: '7aa4bc16-9f11-4ce2-b2d7-4022873a62ab' , spa: true, plugins:['jserror','interface','perf','resource','flow','blank']};var b = a.createElement("script");var d = a.getElementsByTagName("script")[0];b.type = "text/javascript";b.crossorigin = true;b.async = true;b.onload = function(){j.__itrace && j.__itrace.setReady()};d.parentNode.insertBefore(b,d);b.src = g})(window, document, "https://g.alicdn.com/woodpeckerx/itrace-next/itrace.iife.js")
+</script>
+</head>
+<body>
+<!-- 桌面端导航栏 -->
+<nav class="custom-navbar">
+<div class="custom-nav-content">
+<a href="#" class="custom-logo" data-page="home">
+<i class="fas fa-brain custom-logo-icon"></i>
+神经光谱社
+</a>
+<ul class="custom-nav-links">
+<li><a href="#" class="custom-nav-link active" data-page="home">首页</a></li>
+<li><a href="#" class="custom-nav-link" data-page="resources">资源</a></li>
+<li><a href="#" class="custom-nav-link" data-page="support">支持</a></li>
+<li><a href="#" class="custom-nav-link" data-page="about">关于</a></li>
+</ul>
+</div>
+</nav>
+
+<!-- 主要内容区域 -->
+<main>
+<!-- 首页：核心功能区 -->
+<section id="home" class="custom-page active">
+<div class="custom-container">
+<!-- 轮播标语 -->
+<div class="custom-hero-banner custom-slide-up">
+<div class="custom-hero-text">Nothing About Us Without Us</div>
+</div>
+
+<!-- 免责声明 -->
+<div class="custom-disclaimer custom-slide-up">
+<strong>重要提示：</strong>以下测试工具仅供自我探索之用，不构成专业诊断建议。神经多样性评估应由专业医疗人员进行。请结合临床评估使用这些工具。
+</div>
+
+<!-- 量表跳转入口（核心功能） -->
+<div class="custom-quick-access custom-slide-up">
+<h2 class="custom-quick-access-title">神经多样性筛查量表</h2>
+<p class="custom-card-text">以下链接将跳转至第三方权威平台进行在线测试。这些量表可以帮助您更好地了解自己的神经认知特征。</p>
+<div class="custom-quick-access-grid">
+<a href="https://qingshanasd.cn/quotients/adhd/" target="_blank" class="custom-quick-access-item">
+<i class="fas fa-bolt custom-quick-access-icon"></i>
+<div class="custom-quick-access-label">成人ADHD自评量表 (ASRS)</div>
+<p class="custom-card-text" style="margin-top: 0.75rem; font-size: 0.875rem;">用于评估成人注意力缺陷多动障碍特征</p>
+</a>
+<a href="https://qingshanasd.cn/quotients/aq-a/" target="_blank" class="custom-quick-access-item">
+<i class="fas fa-puzzle-piece custom-quick-access-icon"></i>
+<div class="custom-quick-access-label">成人自闭特质量表 (AQ)</div>
+<p class="custom-card-text" style="margin-top: 0.75rem; font-size: 0.875rem;">用于评估成人自闭症谱系特征</p>
+</a>
+<a href="https://qingshanasd.cn/quotients/aq-c/" target="_blank" class="custom-quick-access-item">
+<i class="fas fa-child custom-quick-access-icon"></i>
+<div class="custom-quick-access-label">儿童自闭特质量表 (AQ-C)</div>
+<p class="custom-card-text" style="margin-top: 0.75rem; font-size: 0.875rem;">用于评估儿童自闭症谱系特征</p>
+</a>
+<a href="https://qingshanasd.cn/quotients/bpd/" target="_blank" class="custom-quick-access-item">
+<i class="fas fa-wave-square custom-quick-access-icon"></i>
+<div class="custom-quick-access-label">边缘型人格量表 (BSL-23)</div>
+<p class="custom-card-text" style="margin-top: 0.75rem; font-size: 0.875rem;">用于评估边缘型人格障碍特征</p>
+</a>
+<a href="https://qingshanasd.cn/quotients/oaq/" target="_blank" class="custom-quick-access-item">
+<i class="fas fa-comment-slash custom-quick-access-icon"></i>
+<div class="custom-quick-access-label">述情障碍测试 (OAQ)</div>
+<p class="custom-card-text" style="margin-top: 0.75rem; font-size: 0.875rem;">用于评估识别和描述情感的能力</p>
+</a>
+<a href="https://qingshanasd.cn/quotients/eq60/" target="_blank" class="custom-quick-access-item">
+<i class="fas fa-handshake custom-quick-access-icon"></i>
+<div class="custom-quick-access-label">共情商数测试 (EQ)</div>
+<p class="custom-card-text" style="margin-top: 0.75rem; font-size: 0.875rem;">用于评估理解他人情感的能力</p>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 资源区页面 -->
+<section id="resources" class="custom-page">
+<div class="custom-container">
+<h1 class="custom-card-title">资源区</h1>
+<div class="custom-card">
+<h2 class="custom-card-subtitle">资源分类</h2>
+<p class="custom-card-text">以下资源旨在为神经多样性人群及其支持者提供实用信息和工具。</p>
+<div class="custom-resource-grid">
+<div class="custom-resource-category">
+<i class="fas fa-file-pdf" style="font-size: 2rem; color: var(--md-ref-palette-primary); margin-bottom: 1rem;"></i>
+<h3 class="custom-card-title" style="font-size: 1.25rem;">PDF手册</h3>
+<p class="custom-card-text">涵盖自我认知、职场适应、社交技巧等主题的实用指南</p>
+</div>
+<div class="custom-resource-category">
+<i class="fas fa-video" style="font-size: 2rem; color: var(--md-ref-palette-primary); margin-bottom: 1rem;"></i>
+<h3 class="custom-card-title" style="font-size: 1.25rem;">视频课程</h3>
+<p class="custom-card-text">由神经殊异者和专业人士制作的系列课程与分享</p>
+</div>
+<div class="custom-resource-category">
+<i class="fas fa-tools" style="font-size: 2rem; color: var(--md-ref-palette-primary); margin-bottom: 1rem;"></i>
+<h3 class="custom-card-title" style="font-size: 1.25rem;">阅读辅助工具</h3>
+<p class="custom-card-text">文本转语音、阅读模式、专注模式等工具推荐</p>
+</div>
+<div class="custom-resource-category">
+<i class="fas fa-external-link-alt" style="font-size: 2rem; color: var(--md-ref-palette-primary); margin-bottom: 1rem;"></i>
+<h3 class="custom-card-title" style="font-size: 1.25rem;">外部链接</h3>
+<p class="custom-card-text">值得信赖的神经多样性相关网站和资源</p>
+</div>
+</div>
+</div>
+<div class="custom-card">
+<h2 class="custom-card-subtitle">官方资源参考</h2>
+<p class="custom-card-text">根据国家卫生健康委员会相关规范，以下是中国官方推荐的部分筛查工具：</p>
+<ul style="color: #4A4458; line-height: 1.6; padding-left: 1.5rem;">
+<li>儿童心理行为发育问题预警征象筛查表 (0～6岁)</li>
+<li>修订版孤独症筛查量表（M-CHAT）(18～24月龄)</li>
+<li>孤独症行为评定量表（ABC）(24月龄及以上)</li>
+</ul>
+<p class="custom-card-text" style="margin-top: 1rem; font-style: italic;">请注意：上述官方量表主要为医疗机构使用，建议在专业指导下进行。</p>
+</div>
+</div>
+</section>
+
+<!-- 支持机制页面 -->
+<section id="support" class="custom-page">
+<div class="custom-container">
+<h1 class="custom-card-title">支持机制</h1>
+<div class="custom-card">
+<h2 class="custom-card-subtitle">常见问题 (FAQ)</h2>
+<div class="custom-faq-item">
+<div class="custom-faq-question">什么是神经多样性？</div>
+<div class="custom-faq-answer">神经多样性是一种看待人类大脑和认知差异的方式，认为自闭症、ADHD、阅读障碍等不是需要"治愈"的疾病或缺陷，而是人类神经认知的自然变异。这种观点强调不同神经类型的社会价值和平等权利。</div>
+</div>
+<div class="custom-faq-item">
+<div class="custom-faq-question">如何判断自己是否是神经殊异者？</div>
+<div class="custom-faq-answer">自我认知是一个渐进的过程。我们提供的测试工具可以帮助你探索自己的特质，但最终的确认需要专业的临床评估。如果你在日常生活中经常感到与周围人不同，或在社交、执行功能、感官处理等方面有持续困难，可能值得进一步探索。记住，你的感受是真实的，无论是否有正式诊断。</div>
+</div>
+<div class="custom-faq-item">
+<div class="custom-faq-question">测试结果可以代替专业诊断吗？</div>
+<div class="custom-faq-answer"><strong>绝对不可以。</strong>在线测试工具仅供自我探索和初步了解，不能替代由精神科医生、临床心理学家或其他合格医疗专业人员进行的全面评估。如果您怀疑自己或他人可能有神经多样性状况，请寻求专业帮助。</div>
+</div>
+</div>
+<div class="custom-card">
+<h2 class="custom-card-subtitle">专业支持渠道</h2>
+<div class="custom-support-channel">
+<div class="custom-support-icon"><i class="fas fa-hospital"></i></div>
+<div class="custom-support-info">
+<h4 style="font-weight: 600; margin-bottom: 0.5rem; color: #1C1B1F;">专业医疗机构评估</h4>
+<p class="custom-card-text">神经多样性诊断应由专业医疗机构完成。建议咨询精神科、临床心理学或发育行为儿科的专业人员。</p>
+</div>
+</div>
+<div class="custom-support-channel">
+<div class="custom-support-icon"><i class="fas fa-hands-helping"></i></div>
+<div class="custom-support-info">
+<h4 style="font-weight: 600; margin-bottom: 0.5rem; color: #1C1B1F;">心理咨询支持</h4>
+<p class="custom-card-text">寻找对神经多样性有了解的咨询师，他们可以帮助应对相关挑战，发展适应策略，提升生活质量。</p>
+</div>
+</div>
+<div class="custom-support-channel">
+<div class="custom-support-icon"><i class="fas fa-book-medical"></i></div>
+<div class="custom-support-info">
+<h4 style="font-weight: 600; margin-bottom: 0.5rem; color: #1C1B1F;">信息资源</h4>
+<p class="custom-card-text">参考权威医学网站、专业书籍和经过验证的神经多样性社区资源，获取准确信息。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 关于页面 -->
+<section id="about" class="custom-page">
+<div class="custom-container">
+<h1 class="custom-card-title">关于我们</h1>
+<div class="custom-card">
+<h2 class="custom-card-subtitle">神经光谱社 (NeuroSpectrum Society)</h2>
+<p class="custom-card-text">神经光谱社致力于为自闭症谱系、ADHD、阅读障碍、发展性协调障碍等神经多样性人群提供准确的信息支持与实用的资源连接。</p>
+<p class="custom-card-text">我们相信每个神经认知方式都是人类多样性的自然表达，都有其独特的价值和贡献。我们的使命是创造一个尊重差异、赋能个体的数字空间，帮助人们更好地理解自己、适应环境、发挥潜能。</p>
+<div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--md-ref-palette-outline-variant);">
+<h3 class="custom-card-title" style="font-size: 1.25rem;">我们的原则</h3>
+<ul style="color: #4A4458; line-height: 1.6; padding-left: 1.5rem;">
+<li><strong>尊重差异</strong>：认可并尊重不同的神经认知方式</li>
+<li><strong>信息准确</strong>：提供基于科学研究和临床实践的信息</li>
+<li><strong>实用导向</strong>：聚焦于能为日常生活带来实际帮助的资源</li>
+<li><strong>去社交化</strong>：专注于信息传递而非社区互动，保护用户隐私</li>
+<li><strong>持续更新</strong>：根据最新研究和用户反馈不断完善内容</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+
+<!-- 移动端底部导航 -->
+<nav class="custom-mobile-nav">
+<div class="custom-mobile-nav-content">
+<a href="#" class="custom-mobile-nav-item active" data-page="home">
+<i class="fas fa-home"></i>
+<span>首页</span>
+</a>
+<a href="#" class="custom-mobile-nav-item" data-page="resources">
+<i class="fas fa-book"></i>
+<span>资源</span>
+</a>
+<a href="#" class="custom-mobile-nav-item" data-page="support">
+<i class="fas fa-hands-helping"></i>
+<span>支持</span>
+</a>
+<a href="#" class="custom-mobile-nav-item" data-page="about">
+<i class="fas fa-info-circle"></i>
+<span>关于</span>
+</a>
+</div>
+</nav>
+
+<!-- 页脚 -->
+<footer class="custom-footer">
+<div class="custom-footer-text">
+<p>神经光谱社 © 2026 | 神经多样性信息与资源平台</p>
+<p style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--md-ref-palette-outline);">
+神经多样性相关事宜请咨询专业医疗人员。
+</p>
+</div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+// 页面切换功能
+document.addEventListener('DOMContentLoaded', function() {
+// 获取所有页面和导航链接
+const pages = document.querySelectorAll('.custom-page');
+const navLinks = document.querySelectorAll('.custom-nav-link, .custom-mobile-nav-item, .custom-logo');
+// 初始显示首页
+showPage('home');
+// 为所有导航链接添加点击事件
+navLinks.forEach(link => {
+link.addEventListener('click', function(e) {
+e.preventDefault();
+const pageId = this.getAttribute('data-page');
+showPage(pageId);
+});
+});
+// 显示指定页面的函数
+function showPage(pageId) {
+// 隐藏所有页面
+pages.forEach(page => {
+page.classList.remove('active');
+});
+// 显示目标页面
+const targetPage = document.getElementById(pageId);
+if (targetPage) {
+targetPage.classList.add('active');
+// 添加动画类
+const slideElements = targetPage.querySelectorAll('.custom-slide-up');
+slideElements.forEach(el => {
+// 移除并重新添加类以触发动画
+el.classList.remove('custom-slide-up');
+void el.offsetWidth; // 触发重排
+el.classList.add('custom-slide-up');
+});
+}
+// 更新导航活动状态
+updateActiveNav(pageId);
+}
+// 更新导航活动状态
+function updateActiveNav(pageId) {
+// 更新桌面导航
+document.querySelectorAll('.custom-nav-link').forEach(link => {
+link.classList.remove('active');
+if (link.getAttribute('data-page') === pageId) {
+link.classList.add('active');
+}
+});
+// 更新移动导航
+document.querySelectorAll('.custom-mobile-nav-item').forEach(item => {
+item.classList.remove('active');
+if (item.getAttribute('data-page') === pageId) {
+item.classList.add('active');
+}
+});
+}
+// 为量表跳转卡片添加点击反馈
+const quickAccessItems = document.querySelectorAll('.custom-quick-access-item');
+quickAccessItems.forEach(item => {
+item.addEventListener('click', function(e) {
+// 如果是在新标签页打开，我们只添加本地反馈
+if (this.getAttribute('target') === '_blank') {
+// 添加点击反馈效果
+this.style.transform = 'scale(0.98)';
+setTimeout(() => {
+this.style.transform = '';
+}, 200);
+}
+});
+});
+// 初始化时触发一次动画
+setTimeout(() => {
+const slideElements = document.querySelectorAll('.custom-slide-up');
+slideElements.forEach(el => {
+el.classList.add('custom-slide-up');
+});
+}, 100);
+});
+</script>
+</body>
+</html>
